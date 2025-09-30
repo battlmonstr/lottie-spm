@@ -5,15 +5,15 @@ import PackageDescription
 /// A precompiled XCFramework of the lottie-ios repo that was compiled with Xcode 15.2 / Swift 5.9.
 /// This XCFramework can be used by Xcode 15.0 and later.
 let lottieXCFramework = Target.binaryTarget(
-  name: "Lottie",
+  name: "LottieOFI",
   url: "https://github.com/airbnb/lottie-ios/releases/download/4.5.2/Lottie.xcframework.zip",
   checksum: "92206ff6af80373903767214ac16215838f6da11dedca789c0439299b46b6694"
 )
 
 let package = Package(
-  name: "Lottie",
+  name: "LottieOFI",
   platforms: [.iOS("13.0"), .macOS("10.15"), .tvOS("13.0"), .custom("visionOS", versionString: "1.0")],
-  products: [.library(name: "Lottie", targets: ["Lottie", "_LottieStub"])],
+  products: [.library(name: "LottieOFI", targets: ["LottieOFI", "_LottieStub"])],
   targets: [
     lottieXCFramework,
     
@@ -27,7 +27,7 @@ let package = Package(
     
     .testTarget(
       name: "LottieTests",
-      dependencies: ["Lottie"],
+      dependencies: ["LottieOFI"],
       path: "Tests"
     ),
   ]
